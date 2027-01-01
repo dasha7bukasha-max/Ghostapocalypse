@@ -1017,3 +1017,181 @@
     line-height: 1.6;
     color: var(--ink-faint);
   }
+
+  /* ---------- Visual novel ---------- */
+  .novel {
+    display: grid;
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .novel-cover {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--shadow), 0 0 32px rgba(230, 57, 70, 0.22);
+  }
+
+  .novel h1 {
+    margin: 0;
+    font: 700 clamp(1.5rem, 2.5vw, 2rem)/1.15 var(--display);
+    text-transform: uppercase;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  .novel-summary {
+    margin: 1.4rem 0 2rem;
+    font-size: 1.15rem;
+    line-height: 1.55;
+  }
+
+  #episodes { scroll-margin-top: 10rem; }
+
+  .novel h2 {
+    margin: 0 0 0.75rem;
+    color: var(--red-bright);
+    font: 600 0.85rem var(--display);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+  }
+
+  .episode-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .episode-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.1rem;
+  }
+
+  .episode-play {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.5rem;
+    background: var(--red-deep);
+    color: white;
+    border: 1px solid var(--red);
+    border-radius: 6px;
+    box-shadow: 0 0 16px rgba(230, 57, 70, 0.25);
+    font: 600 0.8rem var(--display);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  .episode-play:hover, .episode-play:focus-visible { background: var(--red); }
+  .episode-status { color: var(--ink-dim); font-size: 1rem; font-style: italic; }
+
+  @media (max-width: 760px) {
+    .novel {
+      grid-template-columns: minmax(0, 1fr);
+      width: min(92vw, 32rem);
+      gap: 1.5rem;
+    }
+    .novel-cover { width: min(100%, 22rem); margin: auto; }
+    .novel h1 { text-align: center; }
+    .episode-list li { font-size: 1rem; }
+    .episode-play { padding: 0 1rem; }
+  }
+
+  .author-note {
+    position: relative;
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .author-note h2 {
+    margin: 0;
+    text-align: center;
+    font: 700 clamp(1.35rem, 2.5vw, 1.8rem)/1.3 var(--display);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .author-note > p {
+    max-width: 760px;
+    margin: 1rem auto 1.8rem;
+    text-align: center;
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .author-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .author-cards article {
+    padding: 1.25rem;
+    background: linear-gradient(160deg, var(--panel-2), var(--bg-2));
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  .author-cards img {
+    width: 64px;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .author-cards h3 {
+    margin: 0.65rem 0;
+    text-align: center;
+    font: 600 1rem/1.35 var(--display);
+    color: var(--gold);
+  }
+
+  .author-cards p {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 800px) {
+    .author-note { width: min(92vw, 32rem); }
+    .author-cards { grid-template-columns: 1fr; }
+  }
+
+  .episode-preview {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px;
+  }
+
+  .episode-preview .back-link { margin: 0; min-height: 44px; }
+
+  .episode-frame {
+    width: min(100%, calc((100dvh - 72px) * 0.5625));
+    aspect-ratio: 9 / 16;
+    display: grid;
+    align-content: center;
+    text-align: center;
+    padding: 0 1rem;
+    border: 1px solid var(--line);
+    background: linear-gradient(var(--panel-2), var(--bg));
+    box-shadow: var(--shadow);
+    color: var(--ink-dim);
+  }
+
+  .episode-frame h1 {
+    margin: 0;
+    font: 700 clamp(1.3rem, 4vh, 2rem)/1.15 var(--display);
+    text-transform: uppercase;
+    color: var(--gold);
+  }
