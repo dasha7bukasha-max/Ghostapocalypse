@@ -1075,6 +1075,13 @@
     font-size: 1.1rem;
   }
 
+  .episode-list li:has(.episode-actions) { flex-wrap: wrap; }
+  .episode-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+  .episode-actions .episode-play {
+    justify-content: center;
+    white-space: nowrap;
+    padding: 0 0.8rem;
+  }
   .episode-play {
     display: inline-flex;
     align-items: center;
@@ -1102,7 +1109,7 @@
     .novel-cover { width: min(100%, 22rem); margin: auto; }
     .novel h1 { text-align: center; }
     .episode-list li { font-size: 1rem; }
-    .episode-play { padding: 0 1rem; }
+    .episode-actions { width: 100%; }
   }
 
   .author-note {

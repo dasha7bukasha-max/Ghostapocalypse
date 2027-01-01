@@ -1,19 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Il Primo Incontro — His Dark Queen: The Selection</title>
-<link rel="stylesheet" href="../../styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>His Dark Queen: The Selection — Il Primo Incontro</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="player.js"></script>
 </head>
 <body>
-<main class="episode-preview">
-  <a class="back-link" href="../../visual-novel.html#episodes">← Episodes</a>
-  <div class="episode-frame">
-    <p>Episode 1</p>
-    <h1>Il Primo Incontro</h1>
-    <p>Player preview</p>
-  </div>
-</main>
+  <main>
+    <a class="episodes-link" href="../../visual-novel.html#episodes">← Chapters</a>
+    <section class="preview">
+      <div id="stage" aria-label="Story frame">
+        <div id="backdrop"><img id="background" alt="" draggable="false"></div>
+        <div id="actor" data-object="character"></div>
+        <div id="window" data-object="window">
+          <div id="art"></div>
+          <div id="speaker"></div>
+          <div id="words"><div id="text"></div></div>
+        </div>
+        <div id="shade" aria-hidden="true"></div>
+        <div id="game-menu">
+          <button id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu-panel">
+            <img src="menu/menu.png" alt="">
+          </button>
+          <div id="menu-panel" hidden>
+            <button id="mute" aria-pressed="false"><img src="menu/sound-on.png" alt="">Sound</button>
+            <button id="screen-mode"><img src="menu/fullscreen.png" alt=""><span>Fullscreen</span></button>
+            <button disabled><img src="menu/wardrobe.png" alt="">Wardrobe</button>
+            <button disabled><img src="menu/relationships.png" alt="">Relationships</button>
+            <button disabled><img src="menu/dagger.png" alt="">Stats</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="error" role="alert"></div>
 </body>
 </html>
