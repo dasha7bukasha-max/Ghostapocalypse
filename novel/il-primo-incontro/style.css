@@ -195,6 +195,7 @@ output { display:block; margin-top:6px }
 main { padding:8px }
 .preview { width:100% }
 #stage { width:min(100%, calc((100dvh - 16px) * .5625)) }
+#stage, #game-menu button { -webkit-tap-highlight-color: transparent }
 .episodes-link {
   position:absolute; top:8px; left:8px; padding:8px 10px;
   color:var(--gold); text-decoration:none;
